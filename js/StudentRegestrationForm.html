@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form action="login.html" method="post" onsubmit="return validateForm()">
+
+        <label>Student Name:</label><br>
+        <input type="text" id="name" placeholder="Enter your name" required>
+        <br><br>
+
+        <label>Email Address:</label><br>
+        <input type="email" id="Email" placeholder="Enter your email" required>
+        <br><br>
+
+
+        <label>Mobile Number:</label><br>
+        <input type="tel" id="mobile number" placeholder="Enter mobile number" required>
+        <br><br>
+
+        <label>Age:</label><br>
+        <input type="number" id="age" placeholder="Enter your age" required>
+        <br><br>
+
+        <label>Password:</label><br>
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <br><br>
+
+        <label>Confirm Password:</label><br>
+        <input type="password" id="confirmPassword"  placeholder="Confirm your password" required>
+        <br><br>
+
+      <button type="submit">Submit</button>
+      
+             <button type="reset" value="Clear">Clear</button>
+
+    </form>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("Email").value;
+            let mobile = document.getElementById("mobile number").value;
+            let age = document.getElementById("age").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (name === "" && email === "" && mobile === "" && age === "" && password === "" && confirmPassword === "") {
+                alert("All fields are required.");
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return false;
+            }
+
+           
+        
+        let emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailpattern.test(email)) {
+            alert("Please enter a valid email address.");
+            return false;
+        }
+        let mobilepattern = /^\d{10}$/;
+        if (!mobilepattern.test(mobile)) {
+            alert("Please enter a valid mobile number.");
+            return false;
+        }
+        let agepattern = /^\d+$/;
+        if (!agepattern.test(age)) {
+            alert("Please enter a valid age.");
+            return false;
+        }
+        let passwordpattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+        if (!passwordpattern.test(password)) {
+            alert("Password must be at least 8 characters long and contain at least one letter and one number.");
+            return false;
+        }
+        let confirmPasswordpattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+        if (!confirmPasswordpattern.test(confirmPassword)) {
+            alert("Confirm Password must be at least 8 characters long and contain at least one letter and one number.");
+            return false;
+        }
+        return true;
+    }
+
+    </script>
+
+</body>
+</html>
